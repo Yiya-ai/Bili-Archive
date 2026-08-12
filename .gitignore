@@ -1,0 +1,31 @@
+# Local runtime data and downloaded content
+.bili-archive-data/
+images/
+article-images/
+comment-images/
+videos/
+links/
+manifest.jsonl
+*.part
+
+# Authentication, credentials and local configuration
+.env
+.env.*
+!.env.example
+cookies.txt
+*.cookies.txt
+*.cookie
+*.session
+
+# Node, coverage and logs
+node_modules/
+coverage/
+*.log
+npm-debug.log*
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

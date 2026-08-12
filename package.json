@@ -1,0 +1,17 @@
+{
+  "name": "bili-archive",
+  "version": "0.1.0",
+  "description": "Local-only archiver for publicly accessible Bilibili creator-page content.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "npm run check && npm test",
+    "check": "node --check server.mjs && node --check lib/bilibili.mjs && node --check lib/downloads.mjs && node --check lib/scan-store.mjs && node --check public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

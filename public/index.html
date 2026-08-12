@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020617" />
+    <title>Bili Archive · 主页内容归档</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#results">跳至扫描结果</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Bili Archive 首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.75A2.75 2.75 0 0 1 7.75 4h8.5A2.75 2.75 0 0 1 19 6.75v8.5A2.75 2.75 0 0 1 16.25 18h-8.5A2.75 2.75 0 0 1 5 15.25zM9 9v4m3-4v4m-4.5 5 1.25 2m7.75-2-1.25 2"/></svg></span>
+        <span>Bili Archive<small>PUBLIC CONTENT ARCHIVER</small></span>
+      </a>
+      <div class="topbar-actions">
+        <label class="theme-control" for="theme-select"><span>外观</span><i class="theme-swatch" aria-hidden="true"></i><select id="theme-select" aria-label="选择界面主题"><option value="midnight">夜航蓝</option><option value="forest">青松绿</option><option value="violet">星云紫</option><option value="light">云纸浅色</option></select></label>
+        <span class="local-badge"><i></i> LOCAL ONLY</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero panel" aria-labelledby="page-title">
+        <div class="workflow-intro">
+          <p class="eyebrow">公开内容归档台</p>
+          <h1 id="page-title">创作者主页<br /><em>归档工作台。</em></h1>
+          <p class="lede">先扫描公开素材，再在结果区筛选与批量归档。所有操作仅通过本机服务完成。</p>
+          <ul class="hero-points" aria-label="工具特性"><li>本地监听</li><li>Cookie 不落盘</li><li>可恢复任务</li></ul>
+          <div class="intro-summary"><div><b>扫描阶段</b><span>UID、访问凭据与素材范围</span></div><div><b>归档阶段</b><span>筛选、预览与下载清单</span></div></div>
+        </div>
+        <form id="scan-form" class="scan-box" novalidate>
+          <div class="scan-section">
+            <div class="section-heading"><span class="section-index">01</span><div><strong>扫描对象</strong><small>输入目标创作者的公开 UID</small></div></div>
+            <div class="scan-target-grid">
+              <label for="mid"><span class="field-label">B 站 UID <b class="required" aria-hidden="true">*</b></span><input id="mid" name="mid" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="例如：2" required /></label>
+              <label for="limit"><span class="field-label">扫描上限</span><input id="limit" name="limit" type="number" min="10" max="5000" step="10" value="200" inputmode="numeric" /></label>
+            </div>
+            <span class="helper">动态与投稿分别最多读取此数量，最高 5000。建议首次从 200 开始。</span>
+          </div>
+          <div class="scan-section credentials-section">
+            <div class="section-heading"><span class="section-index">02</span><div><strong>访问凭据</strong><small>仅用于本次扫描，不会保存</small></div></div>
+            <label class="scan-cookie-label" for="scan-cookie">完整 B 站 Cookie <span aria-hidden="true">*</span></label>
+            <input id="scan-cookie" type="password" autocomplete="off" spellcheck="false" placeholder="必须包含 SESSDATA=…; buvid3=…; buvid4=…" aria-describedby="cookie-help" required />
+            <span id="cookie-help" class="scan-cookie-help">从已登录浏览器复制完整 Cookie（至少含 SESSDATA、buvid3）。仅随本次请求发送至 bilibili.com，不写入磁盘、不自动读取浏览器数据。</span>
+          </div>
+          <details class="advanced-settings">
+            <summary><span><b>高级扫描设置</b><small>素材范围、扫描速度与并行控制</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></i></summary>
+            <div class="advanced-content">
+              <fieldset class="speed-control">
+                <legend>扫描节奏</legend>
+                <div class="speed-options">
+                  <label class="speed-option"><input type="radio" name="scan-speed" value="low" /><span><b>低</b><small>7–10 秒 / 请求</small></span></label>
+                  <label class="speed-option"><input type="radio" name="scan-speed" value="medium" checked /><span><b>中</b><small>4–6 秒 / 请求</small></span></label>
+                  <label class="speed-option"><input type="radio" name="scan-speed" value="high" /><span><b>高</b><small>1–3 秒 / 请求</small></span></label>
+                </div>
+                <div class="parallel-control">
+                  <label class="parallel-switch"><input id="custom-parallel" type="checkbox" /><span>启用自定义并行</span></label>
+                  <label class="parallel-count" for="parallel-count">并行请求数 <input id="parallel-count" type="number" min="1" max="3" value="2" disabled /></label>
+                </div>
+                <p id="speed-help" class="speed-help">默认中速且单请求顺序执行；速度越高，越容易触发站点的频率限制。</p>
+              </fieldset>
+              <fieldset class="scan-scope">
+                <legend>采集范围</legend>
+                <label><input type="checkbox" name="scope" value="image" checked /> 动态图片</label>
+                <label><input type="checkbox" name="scope" value="article_image" checked /> 专栏 / 图文图片</label>
+                <label><input type="checkbox" name="scope" value="video" checked /> 视频</label>
+                <label><input type="checkbox" name="scope" value="link" checked /> 外链</label>
+                <label><input id="comment-images" type="checkbox" name="scope" value="comment_image" /> 视频评论图片</label>
+              </fieldset>
+              <div id="comment-options" class="comment-options is-hidden">
+                <label>每个视频评论页数 <input id="comment-pages" type="number" min="1" max="10" value="1" /></label>
+                <label>评论图片上限 <input id="comment-image-limit" type="number" min="1" max="5000" value="500" /></label>
+              </div>
+              <fieldset class="collection-window">
+                <legend>采集时间</legend>
+                <div class="date-range-fields">
+                  <label for="date-from">开始日期 <input id="date-from" type="date" /></label>
+                  <label for="date-to">结束日期 <input id="date-to" type="date" /></label>
+                </div>
+                <label class="incremental-switch"><input id="incremental-last" type="checkbox" disabled /><span>从已载入历史的上次采集结束时刻继续</span></label>
+                <p id="collection-help" class="collection-help">不填日期则从最新公开内容开始扫描；日期范围会直接限制采集结果。</p>
+              </fieldset>
+            </div>
+          </details>
+          <p id="scan-error" class="form-error" role="alert"></p>
+          <div id="saved-tasks" class="saved-tasks is-hidden" aria-live="polite"></div>
+          <section id="scan-history" class="scan-history is-hidden" aria-label="采集历史" aria-live="polite"></section>
+          <div class="scan-submit"><button id="scan-button" class="button primary" type="submit"><span class="button-label">开始扫描主页</span><span class="button-spinner" aria-hidden="true"></span></button><span>扫描过程会实时显示在下方结果区</span></div>
+          <div id="scan-live" class="scan-live is-hidden" role="status" aria-live="polite"><div><span id="scan-phase">准备扫描</span><b id="scan-detail">0 项</b></div><div class="progress"><i id="scan-progress-bar"></i></div><div class="scan-controls"><button id="pause-scan" class="text-button" type="button">暂停并保存断点</button><button id="stop-scan" class="text-button scan-stop" type="button">终止任务</button><button id="resume-scan" class="text-button is-hidden" type="button">使用当前 Cookie 恢复</button></div></div>
+        </form>
+        <ol class="workflow-steps" aria-label="操作流程"><li class="is-current"><b>01</b><span><strong>配置扫描</strong><small>填写 UID 和本次访问凭据</small></span></li><li><b>02</b><span><strong>筛选结果</strong><small>按素材类型、关键词与时间预览</small></span></li><li><b>03</b><span><strong>批量归档</strong><small>勾选素材并设置本地保存位置</small></span></li></ol>
+      </section>
+
+      <section id="profile" class="profile panel is-hidden" aria-live="polite"></section>
+
+      <section id="results" class="workspace" aria-label="扫描结果">
+        <aside class="sidebar panel">
+          <div class="side-heading"><div><span>筛选与检索</span><small>仅影响当前预览</small></div><button class="text-button" id="clear-filters" type="button">重置</button></div>
+          <fieldset>
+            <legend>资源类型</legend>
+            <label class="check-row"><input type="checkbox" name="type" value="image" checked /><span class="indicator"></span>动态图片 <b id="count-image">0</b></label>
+            <label class="check-row"><input type="checkbox" name="type" value="article_image" checked /><span class="indicator"></span>专栏 / 图文图片 <b id="count-article_image">0</b></label>
+            <label class="check-row"><input type="checkbox" name="type" value="comment_image" checked /><span class="indicator"></span>评论区图片 <b id="count-comment_image">0</b></label>
+            <label class="check-row"><input type="checkbox" name="type" value="video" checked /><span class="indicator"></span>视频 <b id="count-video">0</b></label>
+            <label class="check-row"><input type="checkbox" name="type" value="link" checked /><span class="indicator"></span>外链 <b id="count-link">0</b></label>
+          </fieldset>
+          <label class="search-label" for="query">关键词</label>
+          <input id="query" class="search-input" type="search" placeholder="标题、描述、来源" />
+          <div class="notice"><strong>归档说明</strong><p>图片下载原图；外链保存为 Windows <code>.url</code> 快捷方式。受限视频请合法导出 Cookies 后再下载。</p></div>
+        </aside>
+
+        <div class="content-area">
+          <div class="results-toolbar panel">
+            <div><p class="eyebrow">已发现</p><h2><span id="visible-count">0</span> 个可归档项目</h2><p id="page-summary" class="page-summary">第 0 / 0 页</p></div>
+            <div class="toolbar-actions">
+              <label class="sort-field">时间 <select id="sort" aria-label="时间排序"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select></label>
+              <button id="select-visible" type="button" class="button secondary">全选筛选结果</button>
+              <span id="selection-count" class="selection-count">已选择 0 项</span>
+            </div>
+          </div>
+          <div id="empty-state" class="empty-state panel">
+            <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+            <h2>等待扫描</h2><p>输入创作者 UID 后，可在这里预览其公开主页资产。</p>
+          </div>
+          <div id="cards" class="cards" aria-live="polite"></div>
+          <nav id="pagination" class="pagination is-hidden" aria-label="结果分页"></nav>
+        </div>
+      </section>
+    </main>
+
+    <section class="download-dock" aria-label="下载设置">
+      <form id="download-form" class="download-form">
+        <div class="download-summary"><span>归档队列</span><strong id="dock-count">0 项</strong><small>先在结果区勾选素材</small></div>
+        <label class="dock-field"><span>保存位置</span><input id="output-dir" value="C:\\Users\\Public\\Downloads\\BiliArchive" aria-label="保存位置（绝对路径）" /></label>
+        <label class="dock-field optional"><span>Cookies 文件（仅视频，可选）</span><input id="cookies-path" placeholder="C:\\path\\to\\cookies.txt" aria-label="Cookies 文件路径（可选）" /></label>
+        <label class="quality-field"><span>视频</span><select id="quality" aria-label="视频质量"><option value="1080">最高至 1080p</option><option value="720">最高至 720p</option><option value="best">可用最佳</option></select></label>
+        <button id="download-button" type="submit" class="button primary" disabled>下载已选</button>
+      </form>
+      <div id="job-panel" class="job-panel is-hidden" aria-live="polite"></div>
+    </section>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
